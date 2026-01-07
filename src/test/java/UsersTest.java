@@ -9,7 +9,7 @@ public class UsersTest extends BaseTest {
 
     @Test
     @DisplayName("Проверка списка пользователей по умолчанию")
-    public void checkingTheDefaultUserList() {
+    public void defaultUserListTest() {
         given()
                 .log().uri()
                 .when()
@@ -24,7 +24,7 @@ public class UsersTest extends BaseTest {
 
     @Test
     @DisplayName("Получение второй страницы списка пользователей")
-    public void GettingTheSecondPageOfTheUserList() {
+    public void gettingTheSecondPageOfTheUserListTest() {
         given()
                 .log().uri()
                 .queryParam("page", "2")
@@ -40,7 +40,7 @@ public class UsersTest extends BaseTest {
 
     @Test
     @DisplayName("Запрос 12 пользователей на одной странице")
-    public void twentyUserRequestsOnOnePage() {
+    public void twentyUserRequestsOnOnePageTest() {
         given()
                 .log().uri()
                 .queryParam("per_page", "12")
@@ -56,7 +56,7 @@ public class UsersTest extends BaseTest {
 
     @Test
     @DisplayName("Запрос несуществующей страницы")
-    public void requestForNonExistentPage() {
+    public void nonExistentPageTest() {
         given()
                 .log().uri()
                 .queryParam("page", "10")
@@ -72,7 +72,7 @@ public class UsersTest extends BaseTest {
 
     @Test
     @DisplayName("Запрос несуществующего пользователя")
-    public void requestForNonExistentUser() {
+    public void nonExistentUserTest() {
         given()
                 .log().uri()
                 .when()
@@ -80,5 +80,17 @@ public class UsersTest extends BaseTest {
                 .then()
                 .log().status()
                 .statusCode(404);
+    }
+
+    @Test
+    @DisplayName("Проверка удаления пользователя по id")
+    public void deleteUsersIdTest() {
+        given()
+                .log().uri()
+                .when()
+                .delete("/users/6")
+                .then()
+                .log().status()
+                .statusCode(204);
     }
 }

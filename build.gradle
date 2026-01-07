@@ -12,17 +12,12 @@ repositories {
 }
 
 dependencies {
-    testImplementation(
-            "io.rest-assured:rest-assured:5.1.0"
-    )
-}
-
-dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.codeborne:selenide:7.9.4'
     testImplementation 'org.slf4j:slf4j-nop:2.0.17'
     testRuntimeOnly 'org.aspectj:aspectjweaver:1.9.25'
+    testImplementation("io.rest-assured:rest-assured:5.1.0")
 }
 
 tasks.withType(Test).configureEach {
